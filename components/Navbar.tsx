@@ -36,15 +36,19 @@ export default function Navbar() {
           KAK
         </Link>
 
-        {/* Desktop links */}
+        {/* Desktop links — animated underline */}
         <ul className="hidden gap-8 md:flex">
           {navLinks.map((link) => (
             <li key={link.href}>
               <Link
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                className="group relative text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
               >
                 {link.label}
+                {/* Animated underline — draws in from left on hover */}
+                <span
+                  className="absolute -bottom-0.5 left-0 h-px w-0 bg-accent transition-all duration-300 group-hover:w-full"
+                />
               </Link>
             </li>
           ))}

@@ -1,6 +1,6 @@
 "use client";
 
-import FadeIn from "./FadeIn";
+import { motion } from "framer-motion";
 import { Badge } from "@/components/ui/badge";
 import { ArrowUpRight } from "lucide-react";
 
@@ -51,26 +51,32 @@ const projects: Project[] = [
   },
 ];
 
-function ProjectCard({ project }: { project: Project }) {
+const vp = { once: true, margin: "-60px" as const };
+const ease = "easeOut" as const;
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   if (project.featured) {
     return (
-      <a
+      <motion.a
         href={project.href}
         target="_blank"
         rel="noopener noreferrer"
-        className="group col-span-full block rounded border border-border bg-card p-8 transition-all duration-300 hover:border-accent hover:-translate-y-1 md:p-10"
-        style={{
-          boxShadow: "inset 3px 0 0 transparent",
-          transition:
-            "border-color 0.2s, transform 0.2s, box-shadow 0.2s",
-        }}
+        initial={{ opacity: 0, y: 24 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={vp}
+        whileHover={{ y: -4 }}
+        transition={{ duration: 0.5, delay: index * 0.08, ease }}
+        className="group col-span-full block rounded border border-border bg-card p-8 md:p-10"
+        style={{ boxShadow: "inset 3px 0 0 transparent" }}
         onMouseEnter={(e) => {
-          (e.currentTarget as HTMLElement).style.boxShadow =
-            "inset 3px 0 0 oklch(0.76 0.17 75)";
+          const el = e.currentTarget as HTMLElement;
+          el.style.borderColor = "oklch(0.76 0.17 75)";
+          el.style.boxShadow = "inset 3px 0 0 oklch(0.76 0.17 75)";
         }}
         onMouseLeave={(e) => {
-          (e.currentTarget as HTMLElement).style.boxShadow =
-            "inset 3px 0 0 transparent";
+          const el = e.currentTarget as HTMLElement;
+          el.style.borderColor = "";
+          el.style.boxShadow = "inset 3px 0 0 transparent";
         }}
       >
         <div className="flex items-start justify-between gap-4">
@@ -98,33 +104,37 @@ function ProjectCard({ project }: { project: Project }) {
             <Badge
               key={t}
               variant="outline"
-              className="rounded border-border font-mono text-xs text-muted-foreground"
+              className="rounded border-border font-mono text-xs text-muted-foreground transition-colors group-hover:border-accent/40"
             >
               {t}
             </Badge>
           ))}
         </div>
-      </a>
+      </motion.a>
     );
   }
 
   return (
-    <a
+    <motion.a
       href={project.href}
       target="_blank"
       rel="noopener noreferrer"
-      className="group flex flex-col rounded border border-border bg-card p-6 transition-all duration-300 hover:border-accent hover:-translate-y-1"
-      style={{
-        boxShadow: "inset 3px 0 0 transparent",
-        transition: "border-color 0.2s, transform 0.2s, box-shadow 0.2s",
-      }}
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={vp}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.5, delay: index * 0.08, ease }}
+      className="group flex flex-col rounded border border-border bg-card p-6"
+      style={{ boxShadow: "inset 3px 0 0 transparent" }}
       onMouseEnter={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow =
-          "inset 3px 0 0 oklch(0.76 0.17 75)";
+        const el = e.currentTarget as HTMLElement;
+        el.style.borderColor = "oklch(0.76 0.17 75)";
+        el.style.boxShadow = "inset 3px 0 0 oklch(0.76 0.17 75)";
       }}
       onMouseLeave={(e) => {
-        (e.currentTarget as HTMLElement).style.boxShadow =
-          "inset 3px 0 0 transparent";
+        const el = e.currentTarget as HTMLElement;
+        el.style.borderColor = "";
+        el.style.boxShadow = "inset 3px 0 0 transparent";
       }}
     >
       <div className="flex items-start justify-between gap-2">
@@ -144,13 +154,13 @@ function ProjectCard({ project }: { project: Project }) {
           <Badge
             key={t}
             variant="outline"
-            className="rounded border-border font-mono text-xs text-muted-foreground"
+            className="rounded border-border font-mono text-xs text-muted-foreground transition-colors group-hover:border-accent/40"
           >
             {t}
           </Badge>
         ))}
       </div>
-    </a>
+    </motion.a>
   );
 }
 
@@ -158,25 +168,29 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="py-28 px-6 md:px-12">
       <div className="mx-auto w-full max-w-6xl">
-        <FadeIn direction="left">
-          <p className="mb-4 font-mono text-xs tracking-widest text-accent uppercase">
-            Projects
-          </p>
-        </FadeIn>
-        <FadeIn delay={0.05}>
-          <h2
-            className="mb-16 font-sans font-bold tracking-tight text-foreground"
-            style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}
-          >
-            Selected work.
-          </h2>
-        </FadeIn>
+        <motion.p
+          initial={{ opacity: 0, x: -20 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5, ease }}
+          className="mb-4 font-mono text-xs tracking-widest text-accent uppercase"
+        >
+          Projects
+        </motion.p>
+        <motion.h2
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ duration: 0.5, delay: 0.05, ease }}
+          className="mb-16 font-sans font-bold tracking-tight text-foreground"
+          style={{ fontSize: "clamp(1.75rem, 4vw, 2.75rem)" }}
+        >
+          Selected work.
+        </motion.h2>
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           {projects.map((project, i) => (
-            <FadeIn key={project.title} delay={0.06 * i}>
-              <ProjectCard project={project} />
-            </FadeIn>
+            <ProjectCard key={project.title} project={project} index={i} />
           ))}
         </div>
       </div>
